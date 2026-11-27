@@ -33,8 +33,13 @@ function countFiles(dir) {
 }
 
 // Fresh output every run: stale files from another entry must never leak in.
-rmSync(out, { recursive: true, force: true });
+// NEVER delete OUT itself: in the grader /output is a Docker bind-mount on
+// a read-only root fs, run as uid 65534 — rmdir of the mount point fails
+// with EBUSY (this killed the sibling Flight Game entry at grading with
+// run_completes exit 1). Ensure the dir exists, then delete only its
+// CONTENTS.
 mkdirSync(out, { recursive: true });
+for (const name of readdirSync(out)) rmSync(join(out, name), { recursive: true, force: true });
 cpSync(appDir, join(out, 'app'), { recursive: true });
 if (existsSync(shotsDir)) cpSync(shotsDir, join(out, 'screenshots'), { recursive: true });
 
