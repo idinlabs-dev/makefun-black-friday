@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEALSNIPE — Black Friday 2026 Deal Finder</title>
+<meta name="description" content="Every Black Friday deal price-checked against 90 days of history. No fake was prices.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo" href="#">DEAL<span>SNIPE</span></a>
+    <nav><a href="#deals">Deals</a><a href="#how">How it works</a><a href="#shame-sec">Hall of Shame</a></nav>
+    <span class="top-note">24 deals · checked Nov 27, 2026</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="kicker">BLACK FRIDAY 2026 · NOV 27 – NOV 30</p>
+      <h1>EVERY DEAL<br>PRICE-CHECKED.<br><span>NO FAKE WAS.</span></h1>
+      <p class="sub">We tracked 24 deals for 90 days. Every score below comes from the
+        actual price history — not the sticker. If the "was" price is a lie,
+        we say so.</p>
+      <div class="countdown"><span>Cyber Monday ends in</span><b id="cd">—</b></div>
+      <div class="hero-stats">
+        <div><b>8</b><span>Verified Steals</span></div>
+        <div><b>2</b><span>Fakes caught</span></div>
+        <div><b>$4,188</b><span>Total savings</span></div>
+      </div>
+    </div>
+    <div class="hero-card" id="topSteal" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="filters" id="deals">
+  <div class="wrap">
+    <div class="filter-row">
+      <input id="q" type="search" placeholder="Search deals, stores, categories…" aria-label="Search deals">
+      <label class="slider">Min discount <b id="minOffVal">Any %</b>
+        <input id="minOff" type="range" min="0" max="50" step="5" value="0"></label>
+      <label class="sort">Sort
+        <select id="sort">
+          <option value="trust">Trust score</option>
+          <option value="pct">Biggest % off</option>
+          <option value="save">Most $ saved</option>
+          <option value="price">Lowest price</option>
+        </select></label>
+      <label class="check"><input type="checkbox" id="verifiedOnly"> Verified only (75+)</label>
+      <label class="check"><input type="checkbox" id="hideFlagged"> Hide flagged</label>
+      <button id="reset" class="btn ghost">Reset</button>
+    </div>
+    <div class="pills" id="catPills"></div>
+    <div class="chips" id="storeChips"></div>
+    <p class="count" id="count"></p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <h2>How the signal works</h2>
+    <p class="lede">One score, four checks, all from the 12 weekly prices we tracked
+      Sep 5 – Nov 21, 2026. Click any deal to see its full proof.</p>
+    <div class="formula">
+      <div><b>35</b><span>% below the 90-day average</span></div>
+      <div><b>25</b><span>At, or within 2% of, the 90-day low</span></div>
+      <div><b>25</b><span>The "was" price is honest (MSRP, or a shelf price held 4+ weeks)</span></div>
+      <div><b>15</b><span>No pre-sale spike — no October hike, then a "cut"</span></div>
+    </div>
+    <p class="worked" id="worked"></p>
+    <p class="tiers"><span class="badge steal">VERIFIED STEAL 90+</span>
+      <span class="badge solid">SOLID 75+</span>
+      <span class="badge ok">OK 60+</span>
+      <span class="badge flagged">INFLATED "WAS" &lt;60</span></p>
+  </div>
+</section>
+
+<section class="shame-sec" id="shame-sec">
+  <div class="wrap">
+    <h2>Hall of Shame</h2>
+    <p class="lede">Two deals that look huge and aren't. The detector does not
+      green-light everything — these two failed the "was" check.</p>
+    <div class="grid shame-grid" id="shame"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>DEALSNIPE</b> — an independent price check. We earn nothing from the
+      stores. Prices were checked Fri Nov 27, 2026; they move, so re-check
+      the store before you buy. "Was" prices are the stores' own claims,
+      audited against 90 days of history.</p>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <button class="modal-x" id="modalClose" aria-label="Close">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
