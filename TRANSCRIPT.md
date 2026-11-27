@@ -119,3 +119,26 @@ Total honest savings (22 non-flagged deals): $4,188.
   (formula + worked 97 example + Hall of Shame). All four viewed and legible.
 - (round 2) `node main.ts` re-run after screenshots: exits 0, dossier written.
   Rebuild byte-identical (see shas below).
+
+## Round 3 fix — pre-emptive `run_completes` fix (27 Nov 2026, after submission 01a21bea)
+
+- Diagnosis: the sibling Flight Game entry (01a21bab) was REJECTED at grading
+  with check `run_completes` failing — the grader ran `node /bot/main.ts` and
+  it exited with code 1, while locally it exited 0. Cause: main.ts did
+  `rmSync(OUT, { recursive: true, force: true })` where OUT is /output. In
+  the grader /output is a Docker bind-mount on a read-only root filesystem,
+  run as user 65534 — Node's recursive rm tries to rmdir the mount point
+  itself, which fails with EBUSY, an uncaught throw, exit 1. This entry's
+  main.ts had the identical line (line 36). The three entries that PASSED
+  grading (Turkey, Budget, Stats) have no rmSync of OUT in their main.ts.
+- Fix (main.ts only): never delete OUT itself. `mkdirSync(out, { recursive:
+  true })`, then delete only its contents:
+  `for (const name of readdirSync(out)) rmSync(join(out, name), { recursive:
+  true, force: true })`. Everything else unchanged.
+- Tests (MAKEFUN_OUTPUT_DIR=/tmp/bf-out-test): (1) fresh dir — exit 0,
+  dossier written, app/ + screenshots/ copied; (2) stale file + stale dir
+  pre-seeded — both gone after re-run, exit 0; (3) three consecutive runs —
+  dossier byte-identical every time, sha256
+  5b569c04a7ec1e1ca4a124ee0d5b86375ea88a47ac3b1ecb6e62ab1f240238f3.
+- This fix changes only main.ts (plus this note). A resubmit with the fixed
+  main.ts is required before Sun 29 Nov 07:42 WIB.
